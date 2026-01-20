@@ -1,0 +1,94 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env*
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Python
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Next.js
+.next/
+out/
+dist/
+.nyc_output/
+coverage/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# FastAPI / Python
+*.log
+logs/
+*.pot
+*.pyo
+*~
+.recommends
+.cache
+.pytest_cache/
+.coverage
+
+# Runtime
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+VolumeIcon.icns
+
+# Environment specific
+.env.local
+.env.*.local
+
+# Docker
+.dockerenv
+!docker-compose.yml
+
+# Database
+*.db
+*.db-journal
+
+# Secrets
+secrets/
+*.secret.yaml
+*.key
+*.crt
+*.pem

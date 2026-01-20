@@ -1,0 +1,89 @@
+# API Contract: Gemini Service Integration
+
+## Purpose
+Defines the interface between the Todo application and the Google Gemini API for the floating chatbot feature.
+
+## Service Endpoint
+**Base URL**: `https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent`
+
+## Request Format
+```javascript
+POST https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key={API_KEY}
+Content-Type: application/json
+
+{
+  "contents": [{
+    "parts": [{
+      "text": "{user_question}"
+    }]
+  }],
+  "generationConfig": {
+    "temperature": 0.7,
+    "maxOutputTokens": 1000
+  }
+}
+```
+
+## Response Format
+```javascript
+{
+  "candidates": [{
+    "content": {
+      "parts": [{
+        "text": "{generated_response_text}"
+      }]
+    },
+    "finishReason": "STOP",
+    "index": 0,
+    "safetyRatings": [...]
+  }],
+  "usageMetadata": {
+    "promptTokenCount": 5,
+    "candidatesTokenCount": 42,
+    "totalTokenCount": 47
+  }
+}
+```
+
+## Error Responses
+- **400**: Bad Request - Invalid request format
+- **403**: Forbidden - Invalid or missing API key
+- **429**: Too Many Requests - Rate limit exceeded
+- **500**: Internal Server Error - Service temporarily unavailable
+
+## Client Implementation Contract
+
+### Function: sendQueryToGemini(question: string)
+**Purpose**: Sends a user question to the Gemini API and returns the response
+
+**Parameters**:
+- `question` (string): The user's question about the Todo application
+
+**Returns**: Promise<GeminiResponse>
+- `success` (boolean): Whether the request was successful
+- `responseText` (string): The AI-generated response text
+- `error` (string | null): Error message if unsuccessful
+
+**Expected Behavior**:
+- Validates input question is not empty
+- Makes authenticated request to Gemini API
+- Handles network errors gracefully
+- Returns structured response
+
+### Function: validateApiKey()
+**Purpose**: Checks if the Gemini API key is properly configured
+
+**Returns**: Promise<boolean>
+- True if API key is valid and accessible
+- False if API key is missing or invalid
+
+## Security Requirements
+- API key must be passed in URL parameter, not request body
+- No logging of API keys in client-side code
+- Requests must use HTTPS only
+- Input sanitization for user questions
+
+## Rate Limiting
+- Respect Gemini API rate limits
+- Implement retry logic with exponential backoff for failed requests
+- Display appropriate user feedback during rate limit scenarios
